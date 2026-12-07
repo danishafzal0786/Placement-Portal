@@ -1,0 +1,12 @@
+{
+  "name": "placement-portal-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend (HTML5 + CSS3 + vanilla JS) for the Placement Portal System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "MIT"
+}

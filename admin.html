@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Placement Cell · Placement Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    // apply the saved theme before first paint (avoids a flash)
+    try {
+      var t = localStorage.getItem('pp_theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <!-- OVERVIEW -->
+        <section class="page active" data-page="overview">
+          <div class="grid g-5" style="margin-bottom:16px;">
+            <div class="kpi accent">
+              <div class="k-label">Students</div>
+              <div class="k-value" id="kpiStudents">–</div>
+              <div class="k-foot" id="kpiUnplaced">–</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Companies</div>
+              <div class="k-value" id="kpiCompanies">–</div>
+              <div class="k-foot" id="kpiPending">–</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Jobs</div>
+              <div class="k-value" id="kpiJobs">–</div>
+              <div class="k-foot" id="kpiOpenJobs">–</div>
+            </div>
+            <div class="kpi ok">
+              <div class="k-label">Students placed</div>
+              <div class="k-value" id="kpiPlaced">–</div>
+              <div class="k-foot" id="kpiRate">–</div>
+            </div>
+            <div class="kpi warn">
+              <div class="k-label">Applications</div>
+              <div class="k-value" id="kpiApplications">–</div>
+              <div class="k-foot" id="kpiConversion">–</div>
+            </div>
+          </div>
+
+          <div class="grid g-main">
+            <div class="card">
+              <div class="card-head">
+                <div><h2>Application trend</h2><div class="sub">Applications and selections over the last 6 months</div></div>
+                <button class="ghost sm" id="exportCsv">Export placed (CSV)</button>
+              </div>
+              <div class="card-body" id="trendChart"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h2>Pipeline status</h2></div>
+              <div class="card-body" id="statusDonut"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            </div>
+          </div>
+
+          <div class="grid g-main" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-head">
+                <div><h2>Branch-wise placement</h2><div class="sub">Placed students against total strength</div></div>
+                <button class="ghost sm" data-goto="students">Open students</button>
+              </div>
+              <div class="card-body flush" id="branchTable"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head"><h2>Package overview</h2></div>
+                <div class="card-body" id="packageStats"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h2>Top recruiters</h2></div>
+                <div class="card-body" id="topRecruiters"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <div class="card-head">
+              <div><h2>Recent activity</h2><div class="sub">Audit trail of every important action</div></div>
+              <button class="ghost sm" data-goto="activity">Full log</button>
+            </div>
+            <div class="card-body" id="recentActivity"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+          </div>
+        </section>
+
+        <!-- COMPANIES -->
+        <section class="page" data-page="companies">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Company verification</h2><div class="sub">Only approved companies can post jobs. Revoking hides their live jobs.</div></div>
+              <div class="toolbar">
+                <input id="companySearch" type="search" placeholder="Search company…" style="min-width:190px;" />
+                <select id="companyFilter">
+                  <option value="pending">Pending approval</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                  <option value="revoked">Revoked</option>
+                  <option value="all">All companies</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body flush" id="companyTable"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            <div id="companyPager"></div>
+          </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section class="page" data-page="students">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Student accounts</h2><div class="sub">Search, verify placement status and manage access</div></div>
+              <div class="toolbar">
+                <input id="studentSearch" type="search" placeholder="Name, email, roll no…" style="min-width:210px;" />
+                <select id="studentBranch">
+                  <option value="">All branches</option>
+                  <option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option>
+                  <option>ME</option><option>CE</option><option>AIML</option><option>DS</option>
+                </select>
+                <select id="studentPlaced">
+                  <option value="">All students</option>
+                  <option value="true">Placed only</option>
+                  <option value="false">Unplaced only</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body flush" id="studentTable"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            <div id="studentPager"></div>
+          </div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section class="page" data-page="applications">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Application monitor</h2><div class="sub">Every application across all companies</div></div>
+              <div class="toolbar">
+                <select id="appStatusFilter">
+                  <option value="">All statuses</option>
+                  <option value="applied">Applied</option>
+                  <option value="shortlisted">Shortlisted</option>
+                  <option value="selected">Selected</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body flush" id="appTable"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            <div id="appPager"></div>
+          </div>
+        </section>
+
+        <!-- ACTIVITY -->
+        <section class="page" data-page="activity">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Audit log</h2><div class="sub">Who did what, and when</div></div>
+              <div class="toolbar">
+                <input id="activitySearch" type="search" placeholder="Filter by action (e.g. company.approved)" style="min-width:250px;" />
+              </div>
+            </div>
+            <div class="card-body flush" id="activityTable"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            <div id="activityPager"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

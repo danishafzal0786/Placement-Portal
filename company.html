@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Company · Placement Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    // apply the saved theme before first paint (avoids a flash)
+    try {
+      var t = localStorage.getItem('pp_theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div id="approvalBanner"></div>
+
+        <!-- DASHBOARD -->
+        <section class="page active" data-page="dashboard">
+          <div class="grid g-4" style="margin-bottom:16px;">
+            <div class="kpi accent">
+              <div class="k-label">Live jobs</div>
+              <div class="k-value" id="kpiJobs">–</div>
+              <div class="k-foot" id="kpiJobsFoot">–</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Applications</div>
+              <div class="k-value" id="kpiApps">–</div>
+              <div class="k-foot">across all postings</div>
+            </div>
+            <div class="kpi warn">
+              <div class="k-label">Shortlisted</div>
+              <div class="k-value" id="kpiShort">–</div>
+              <div class="k-foot" id="kpiConversion">–</div>
+            </div>
+            <div class="kpi ok">
+              <div class="k-label">Selected</div>
+              <div class="k-value" id="kpiSelected">–</div>
+              <div class="k-foot">offers released</div>
+            </div>
+          </div>
+
+          <div class="grid g-main">
+            <div class="card">
+              <div class="card-head">
+                <div><h2>Hiring funnel</h2><div class="sub">How applications are moving through your process</div></div>
+                <button class="ghost sm" data-goto="jobs">Manage applicants</button>
+              </div>
+              <div class="card-body" id="funnelChart"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h2>Upcoming interviews</h2></div>
+              <div class="card-body" id="upcomingInterviews"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            </div>
+          </div>
+
+          <div class="grid g-main" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-head"><h2>Recent applicants</h2></div>
+              <div class="card-body flush" id="recentApplicants"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Top jobs by applicants</h2></div>
+              <div class="card-body" id="topJobs"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- POST JOB -->
+        <section class="page" data-page="post">
+          <div class="grid g-side">
+            <div class="card">
+              <div class="card-head"><h2>Job details</h2></div>
+              <div class="card-body">
+                <form id="jobForm">
+                  <div class="field">
+                    <label for="jTitle">Job title</label>
+                    <input id="jTitle" type="text" placeholder="Software Engineer Trainee" required />
+                  </div>
+                  <div class="row">
+                    <div class="field">
+                      <label for="jType">Type</label>
+                      <select id="jType">
+                        <option>Full-time</option>
+                        <option>Internship</option>
+                        <option>Internship + PPO</option>
+                        <option>Part-time</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="jLocation">Location</label>
+                      <input id="jLocation" type="text" placeholder="Bengaluru" />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="field">
+                      <label for="jPackage">Package (LPA)</label>
+                      <input id="jPackage" type="number" step="0.1" min="0" placeholder="6.5" />
+                    </div>
+                    <div class="field">
+                      <label for="jOpenings">Openings</label>
+                      <input id="jOpenings" type="number" min="1" value="1" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="jDescription">Job description</label>
+                    <textarea id="jDescription" placeholder="Role, responsibilities, selection process…"></textarea>
+                  </div>
+                  <button type="submit">Publish job</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h2>Eligibility rules</h2><div class="sub">Enforced by the server for every application</div></div>
+              </div>
+              <div class="card-body">
+                <div class="row-3">
+                  <div class="field">
+                    <label for="jMinCgpa">Minimum CGPA</label>
+                    <input id="jMinCgpa" type="number" step="0.01" min="0" max="10" value="0" />
+                  </div>
+                  <div class="field">
+                    <label for="jMaxBacklogs">Max backlogs</label>
+                    <input id="jMaxBacklogs" type="number" min="0" value="0" />
+                  </div>
+                  <div class="field">
+                    <label for="jDeadline">Deadline</label>
+                    <input id="jDeadline" type="date" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Eligible branches</label>
+                  <div class="flex flex-wrap" id="branchBoxes">
+                    <label class="check"><input type="checkbox" value="CSE" /> CSE</label>
+                    <label class="check"><input type="checkbox" value="IT" /> IT</label>
+                    <label class="check"><input type="checkbox" value="ECE" /> ECE</label>
+                    <label class="check"><input type="checkbox" value="EEE" /> EEE</label>
+                    <label class="check"><input type="checkbox" value="ME" /> ME</label>
+                    <label class="check"><input type="checkbox" value="CE" /> CE</label>
+                    <label class="check"><input type="checkbox" value="AIML" /> AIML</label>
+                    <label class="check"><input type="checkbox" value="DS" /> DS</label>
+                  </div>
+                  <div class="hint">Leave all unchecked to allow every branch.</div>
+                </div>
+                <div class="banner info" style="margin-top:12px;">
+                  Students who do not meet these rules will see the exact reason and cannot apply.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- JOBS -->
+        <section class="page" data-page="jobs">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>My job postings</h2><div class="sub">Open a posting to review and move applicants</div></div>
+              <div class="toolbar">
+                <select id="jobStatusFilter">
+                  <option value="">All statuses</option>
+                  <option value="open">Open</option>
+                  <option value="closed">Closed</option>
+                  <option value="removed">Removed</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body flush" id="jobTable"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            <div id="jobPager"></div>
+          </div>
+        </section>
+
+        <!-- ASSESSMENTS -->
+        <section class="page" data-page="assessments">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Online screening tests</h2>
+                <div class="sub">A short MCQ test students must clear before they can apply to that job</div>
+              </div>
+            </div>
+            <div class="card-body flush" id="assessmentTable"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            <div id="assessmentPager"></div>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <div class="card-head">
+              <div><h2>Interview schedule</h2><div class="sub">Video calls, in-person and phone interviews you have booked</div></div>
+              <button class="ghost sm" id="refreshInterviews">Refresh</button>
+            </div>
+            <div class="card-body flush" id="interviewTable"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/company.js"></script>
+</body>
+</html>

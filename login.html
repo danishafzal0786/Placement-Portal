@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Placement Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    // apply the saved theme before first paint (avoids a flash)
+    try {
+      var t = localStorage.getItem('pp_theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="auth">
+    <!-- marketing / context panel -->
+    <section class="auth-left">
+      <div>
+        <div class="auth-badge">● Campus placement, one platform</div>
+        <h1 style="margin-top:18px;">Placement Portal System</h1>
+        <p style="margin-top:10px;">
+          Students, recruiting companies and the placement cell in one workflow —
+          eligibility checked automatically, every application tracked, every report live.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature">
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></i>
+            <div><strong>Automatic eligibility</strong><span>CGPA, backlogs, branch and deadline verified on the server.</span></div>
+          </div>
+          <div class="feature">
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>
+            <div><strong>Live placement analytics</strong><span>Branch-wise results, funnels, package stats and top recruiters.</span></div>
+          </div>
+          <div class="feature">
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></i>
+            <div><strong>Verified recruiters</strong><span>No company can post a job until the placement cell approves it.</span></div>
+          </div>
+          <div class="feature">
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/></svg></i>
+            <div><strong>Instant notifications</strong><span>Shortlists, interviews and approvals reach the right inbox.</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="color:#7f8ca6;"><a href="/index.html" style="color:#aab6cf;">← Back to home</a></p>
+    </section>
+
+    <!-- auth card -->
+    <section class="auth-right">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button id="tabLogin" class="active" type="button">Sign in</button>
+          <button id="tabRegister" type="button">Create account</button>
+        </div>
+
+        <form id="loginForm">
+          <h2 style="margin-bottom:4px;">Welcome back</h2>
+          <p class="small muted" style="margin-bottom:16px;">Sign in to continue to your dashboard.</p>
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="you@college.edu" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div style="position:relative;">
+              <input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" required style="padding-right:44px;" />
+              <button type="button" class="ghost xs" data-reveal="loginPassword"
+                style="position:absolute; right:6px; top:50%; transform:translateY(-50%); border:none; background:transparent; box-shadow:none; padding:4px 6px;"
+                aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <button type="submit" style="width:100%;">Sign in</button>
+
+          <div class="demo-box">
+            <div class="flex between" style="margin-bottom:6px;"><b>Demo logins</b><span class="muted">password shown</span></div>
+            <div class="demo-row"><span>Admin · admin@college.edu</span><button class="ghost" type="button" data-demo="admin@college.edu|Admin@12345">use</button></div>
+            <div class="demo-row"><span>Student · asad@college.edu</span><button class="ghost" type="button" data-demo="asad@college.edu|Student@123">use</button></div>
+            <div class="demo-row"><span>Company · hr@acmetech.com</span><button class="ghost" type="button" data-demo="hr@acmetech.com|Company@123">use</button></div>
+          </div>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <h2 style="margin-bottom:4px;">Create your account</h2>
+          <p class="small muted" style="margin-bottom:16px;">Students get instant access. Companies are verified by the placement cell.</p>
+
+          <div class="field">
+            <label for="regRole">I am a</label>
+            <select id="regRole">
+              <option value="student">Student</option>
+              <option value="company">Company (recruiter)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="regName">Full name / Company name</label>
+            <input id="regName" type="text" placeholder="Asad Jamal / Acme Technologies" required />
+          </div>
+          <div class="field">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" placeholder="you@college.edu" required />
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <div style="position:relative;">
+              <input id="regPassword" type="password" placeholder="At least 6 characters" minlength="6" required style="padding-right:44px;" />
+              <button type="button" class="ghost xs" data-reveal="regPassword"
+                style="position:absolute; right:6px; top:50%; transform:translateY(-50%); border:none; background:transparent; box-shadow:none; padding:4px 6px;"
+                aria-label="Show password">Show</button>
+            </div>
+            <div class="hint">Use at least 6 characters.</div>
+          </div>
+
+          <div id="studentFields">
+            <div class="row">
+              <div class="field">
+                <label for="regRoll">Roll number</label>
+                <input id="regRoll" type="text" placeholder="2023-310-069" />
+              </div>
+              <div class="field">
+                <label for="regBranch">Branch</label>
+                <select id="regBranch">
+                  <option value="">Select</option>
+                  <option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option>
+                  <option>ME</option><option>CE</option><option>AIML</option><option>DS</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="regCgpa">CGPA</label>
+                <input id="regCgpa" type="number" step="0.01" min="0" max="10" placeholder="7.8" />
+              </div>
+              <div class="field">
+                <label for="regBacklogs">Active backlogs</label>
+                <input id="regBacklogs" type="number" min="0" placeholder="0" />
+              </div>
+            </div>
+          </div>
+
+          <div id="companyFields" class="hidden">
+            <div class="row">
+              <div class="field">
+                <label for="regWebsite">Website</label>
+                <input id="regWebsite" type="text" placeholder="https://acme.com" />
+              </div>
+              <div class="field">
+                <label for="regIndustry">Industry</label>
+                <input id="regIndustry" type="text" placeholder="Software" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="regHr">HR contact name</label>
+                <input id="regHr" type="text" placeholder="Priya Sharma" />
+              </div>
+              <div class="field">
+                <label for="regHrPhone">HR contact number</label>
+                <input id="regHrPhone" type="text" placeholder="+91 90000 00000" />
+              </div>
+            </div>
+            <p class="hint">Company accounts stay pending until the placement cell approves them.</p>
+          </div>
+
+          <button type="submit" style="width:100%; margin-top:8px;">Create account</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    (function redirectIfLoggedIn() {
+      const user = Auth.user();
+      if (!Auth.token() || !user) return;
+      const home = { student: '/student.html', company: '/company.html', admin: '/admin.html' }[user.role];
+      if (home) window.location.href = home;
+    })();
+
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const regRole = document.getElementById('regRole');
+
+    tabLogin.onclick = () => {
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      loginForm.classList.remove('hidden');
+      registerForm.classList.add('hidden');
+    };
+    tabRegister.onclick = () => {
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      registerForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+    };
+
+    regRole.onchange = () => {
+      const isStudent = regRole.value === 'student';
+      document.getElementById('studentFields').classList.toggle('hidden', !isStudent);
+      document.getElementById('companyFields').classList.toggle('hidden', isStudent);
+    };
+
+    // show / hide password
+    document.querySelectorAll('[data-reveal]').forEach((btn) => {
+      btn.onclick = () => {
+        const input = document.getElementById(btn.dataset.reveal);
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Hide' : 'Show';
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      };
+    });
+
+    // inline validation feedback
+    document.querySelectorAll('input[required]').forEach((input) => {
+      input.addEventListener('blur', () => {
+        const bad = !input.value.trim() || (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value));
+        input.classList.toggle('invalid', Boolean(bad && input.value !== ''));
+      });
+      input.addEventListener('input', () => input.classList.remove('invalid'));
+    });
+
+    document.querySelectorAll('[data-demo]').forEach((btn) => {
+      btn.onclick = () => {
+        const [email, password] = btn.dataset.demo.split('|');
+        document.getElementById('loginEmail').value = email;
+        document.getElementById('loginPassword').value = password;
+        toast('Demo credentials filled — press Sign in', 'ok');
+      };
+    });
+
+    const goHome = (user) => {
+      const home = { student: '/student.html', company: '/company.html', admin: '/admin.html' }[user.role];
+      window.location.href = home || '/index.html';
+    };
+
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = loginForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      try {
+        const data = await api('/auth/login', {
+          method: 'POST',
+          body: {
+            email: document.getElementById('loginEmail').value.trim(),
+            password: document.getElementById('loginPassword').value
+          }
+        });
+        Auth.save(data.token, data.user);
+        goHome(data.user);
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
+      }
+    };
+
+    registerForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = registerForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Creating…';
+      const role = regRole.value;
+      const payload = {
+        role,
+        name: document.getElementById('regName').value.trim(),
+        email: document.getElementById('regEmail').value.trim(),
+        password: document.getElementById('regPassword').value
+      };
+
+      if (role === 'student') {
+        payload.rollNumber = document.getElementById('regRoll').value.trim();
+        payload.branch = document.getElementById('regBranch').value;
+        payload.cgpa = document.getElementById('regCgpa').value || 0;
+        payload.backlogs = document.getElementById('regBacklogs').value || 0;
+      } else {
+        payload.website = document.getElementById('regWebsite').value.trim();
+        payload.industry = document.getElementById('regIndustry').value.trim();
+        payload.hrName = document.getElementById('regHr').value.trim();
+        payload.hrContact = document.getElementById('regHrPhone').value.trim();
+      }
+
+      try {
+        const data = await api('/auth/register', { method: 'POST', body: payload });
+        Auth.save(data.token, data.user);
+        toast(data.message || 'Account created', 'ok');
+        setTimeout(() => goHome(data.user), 700);
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create account';
+      }
+    };
+  </script>
+</body>
+</html>

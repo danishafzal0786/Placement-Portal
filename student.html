@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student · Placement Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    // apply the saved theme before first paint (avoids a flash)
+    try {
+      var t = localStorage.getItem('pp_theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <!-- DASHBOARD -->
+        <section class="page active" data-page="dashboard">
+          <div class="grid g-4" style="margin-bottom:16px;">
+            <div class="kpi accent">
+              <div class="k-label">Applications</div>
+              <div class="k-value" id="kpiApplications">–</div>
+              <div class="k-foot" id="kpiApplicationsFoot">total submitted</div>
+            </div>
+            <div class="kpi warn">
+              <div class="k-label">Shortlisted</div>
+              <div class="k-value" id="kpiShortlisted">–</div>
+              <div class="k-foot">waiting on interview</div>
+            </div>
+            <div class="kpi ok">
+              <div class="k-label">Selected</div>
+              <div class="k-value" id="kpiSelected">–</div>
+              <div class="k-foot">offers in hand</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Interviews scheduled</div>
+              <div class="k-value" id="kpiInterviews">–</div>
+              <div class="k-foot" id="kpiOpenJobs">–</div>
+            </div>
+          </div>
+
+          <div class="grid g-main">
+            <div class="card">
+              <div class="card-head">
+                <div><h2>Recent applications</h2><div class="sub">Your latest activity across all companies</div></div>
+                <button class="ghost sm" data-goto="applications">View all</button>
+              </div>
+              <div class="card-body flush" id="recentApplications">
+                <div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head"><h2>Profile strength</h2></div>
+                <div class="card-body">
+                  <div class="flex between" style="margin-bottom:8px;">
+                    <strong id="completenessValue" style="font-size:20px;">–</strong>
+                    <span class="small muted">complete</span>
+                  </div>
+                  <div class="progress"><span id="completenessBar" style="width:0%"></span></div>
+                  <div id="completenessMissing" class="flex flex-wrap" style="margin-top:12px;"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><h2>Upcoming interviews</h2></div>
+                <div class="card-body" id="upcomingInterviews">
+                  <div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- JOBS -->
+        <section class="page" data-page="jobs">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Open opportunities</h2><div class="sub">Eligibility is checked from your profile before you can apply</div></div>
+              <div class="toolbar">
+                <input id="jobSearch" type="search" placeholder="Search role, location…" style="min-width:200px;" />
+                <select id="jobBranch">
+                  <option value="">All branches</option>
+                  <option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option>
+                  <option>ME</option><option>CE</option><option>AIML</option><option>DS</option>
+                </select>
+                <select id="jobPackage">
+                  <option value="">Any package</option>
+                  <option value="5">₹5L+</option>
+                  <option value="8">₹8L+</option>
+                  <option value="10">₹10L+</option>
+                </select>
+                <select id="jobSort">
+                  <option value="-createdAt">Newest first</option>
+                  <option value="-package">Highest package</option>
+                  <option value="deadline">Deadline soon</option>
+                </select>
+                <label class="check"><input id="onlyEligible" type="checkbox" /> Only eligible</label>
+              </div>
+            </div>
+            <div class="card-body" id="jobList"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+            <div id="jobPager"></div>
+          </div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section class="page" data-page="applications">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>My applications</h2><div class="sub">Track every stage from applied to offer</div></div>
+              <div class="toolbar">
+                <select id="appFilter">
+                  <option value="">All statuses</option>
+                  <option value="applied">Applied</option>
+                  <option value="shortlisted">Shortlisted</option>
+                  <option value="selected">Selected</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body flush" id="applicationList"><div class="sk sk-card" style="height:112px;margin:12px 14px;" aria-busy="true"></div></div>
+          </div>
+        </section>
+
+
+        <!-- PLACEMENT WALL -->
+        <section class="page" data-page="wall">
+          <div class="grid g-main">
+            <div class="card">
+              <div class="card-head">
+                <div><h2>Placement wall</h2><div class="sub">Every offer from your batch, newest first</div></div>
+              </div>
+              <div class="card-body" id="wallGrid"><div class="sk sk-card" style="height:120px;"></div></div>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head"><h2>Branch leaderboard</h2></div>
+                <div class="card-body" id="wallBranches"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h2>Most offers</h2></div>
+                <div class="card-body" id="wallLeaderboard"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page" data-page="profile">
+          <div class="grid g-side">
+            <div class="card">
+              <div class="card-head"><h2>Resume</h2></div>
+              <div class="card-body">
+                <div id="resumeStatus" class="banner info">No resume uploaded yet.</div>
+                <form id="resumeForm" style="margin-top:12px;">
+                  <div class="field">
+                    <label for="resumeFile">Upload PDF (max 5 MB)</label>
+                    <input id="resumeFile" type="file" accept="application/pdf" required />
+                  </div>
+                  <button type="submit" class="soft">Upload resume</button>
+                </form>
+                <div class="divider"></div>
+                <p class="small muted">Companies see this file with your application. Uploading a new file replaces the old one.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h2>Academic profile</h2><div class="sub">Keep this accurate — eligibility is calculated from it</div></div>
+              </div>
+              <div class="card-body">
+                <form id="profileForm">
+                  <div class="row">
+                    <div class="field">
+                      <label for="pRoll">Roll number</label>
+                      <input id="pRoll" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="pBranch">Branch</label>
+                      <select id="pBranch">
+                        <option value="">Select</option>
+                        <option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option>
+                        <option>ME</option><option>CE</option><option>AIML</option><option>DS</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="row-3">
+                    <div class="field">
+                      <label for="pCgpa">CGPA</label>
+                      <input id="pCgpa" type="number" step="0.01" min="0" max="10" />
+                    </div>
+                    <div class="field">
+                      <label for="pBacklogs">Active backlogs</label>
+                      <input id="pBacklogs" type="number" min="0" />
+                    </div>
+                    <div class="field">
+                      <label for="pYear">Graduation year</label>
+                      <input id="pYear" type="number" min="2000" max="2100" />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="field">
+                      <label for="pPhone">Phone</label>
+                      <input id="pPhone" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="pSkills">Skills (comma separated)</label>
+                      <input id="pSkills" type="text" placeholder="JavaScript, Node.js, MongoDB" />
+                    </div>
+                  </div>
+                  <button type="submit">Save profile</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>
